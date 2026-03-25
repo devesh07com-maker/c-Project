@@ -1,0 +1,65 @@
+#include <iostream>
+using namespace std;
+
+struct Patient {
+    int id;
+    string name, disease;
+};
+
+Patient p[100];
+int n = 0;
+
+// Add Patient
+void add() {
+    cout << "Enter ID: ";
+    cin >> p[n].id;
+    cout << "Enter Name: ";
+    cin >> p[n].name;
+    cout << "Enter Disease: ";
+    cin >> p[n].disease;
+    n++;
+    cout << "Patient Added!\n";
+}
+
+// Display Patients
+void display() {
+    for(int i = 0; i < n; i++) {
+        cout << "\nID: " << p[i].id
+             << "\nName: " << p[i].name
+             << "\nDisease: " << p[i].disease << "\n";
+    }
+}
+
+// Search Patient
+void search() {
+    int id, found = 0;
+    cout << "Enter ID to search: ";
+    cin >> id;
+
+    for(int i = 0; i < n; i++) {
+        if(p[i].id == id) {
+            cout << "Found: " << p[i].name << " - " << p[i].disease;
+            found = 1;
+        }
+    }
+
+    if(!found) cout << "Patient not found";
+}
+
+// Main Menu
+int main() {
+    int choice;
+
+    do {
+        cout << "\n1.Add\n2.Display\n3.Search\n4.Exit\nEnter choice: ";
+        cin >> choice;
+
+        switch(choice) {
+            case 1: add(); break;
+            case 2: display(); break;
+            case 3: search(); break;
+        }
+    } while(choice != 4);
+
+    return 0;
+}
